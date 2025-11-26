@@ -1,8 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
 
 // Placeholder Components (will fill these later)
 const Upload = () => <div className="p-10"><h1>Upload Suite</h1></div>;
-const Dashboard = () => <div className="p-10"><h1>Analysis Dashboard</h1></div>
 
 function App() {
   return(
