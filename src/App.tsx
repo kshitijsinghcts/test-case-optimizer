@@ -1,35 +1,29 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+
+// Placeholder Components (will fill these later)
+const Upload = () => <div className="p-10"><h1>Upload Suite</h1></div>;
+const Dashboard = () => <div className="p-10"><h1>Analysis Dashboard</h1></div>
 
 function App() {
-  const [count, setCount] = useState(0)
+  return(
+    <Router>
+      <div className="min-h-screen font-sans">
+        {/* Simple Navbar */}
+        <nav className="border-b border-slate-700 p-4 flex gap-4">
+          <Link to="/" className="text-cyan-400 font-bold">AI Optimizer</Link>
+          <Link to="/upload" className="hover:text-cyan-300">Upload</Link>
+          <Link to="/dashboard" className="hover:text-cyan-300">Dashboard</Link>
+        </nav>
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+        {/* Route Definitions */}
+        <Routes>
+          <Route path="/" element={<Upload/>} />
+          <Route path="/upload" element={<Upload/>} />
+          <Route path="/dashboard" element={<Dashboard/>} />
+        </Routes>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </Router>
+  );
 }
 
-export default App
+export default App;
